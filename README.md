@@ -1,18 +1,19 @@
 # 劳研助手 | Labor Law Research Agent
 
-一个面向中国劳动法研究与用工实务的开源项目，包含两条互补路径：
+一个面向中国劳动法研究与用工实务的开源项目，包含一个可运行的 Python Agent 和一个可加载的 Claude Code 工作流插件：
 
-1. **可运行的 Python 研究原型**：小型本地法源语料检索、证据包生成、可选模型分析和引用编号校验。
-2. **完整劳动用工 Skills 工作流**：从上游 `claude-for-legal-ZH` 抽取的劳动用工插件，含 23 个工作流技能、实践画像、法源核验护栏和跨宿主适配器。
+1. **Python Agent**：自动/手动选择 23 个工作流 Skill，从本地 JSONL 检索证据，可选调用 OpenAI 兼容模型，并校验引用编号。
+2. **Claude Code 插件**：从上游 `claude-for-legal-ZH` 抽取的劳动用工工作流，包含实践画像、假期跟踪 Agent、法源核验护栏和跨宿主适配器。
 
 > 研究辅助项目，不提供个案法律意见。静态语料和规则摘要不等于完整或现行的法律数据库。引用、时效、地方口径和具体结论均须由使用者对照可靠来源复核。
 
-## 90 秒看懂：Python 原型
+## 运行 Python Agent
 
 - 输入劳动用工研究问题。
 - Agent 从本地 JSONL 法源语料检索材料，为命中内容分配本次运行的引用编号。
 - 配置 OpenAI 兼容接口后，由模型生成结构化研究草稿；未配置模型时仍输出证据包和待核验问题。
 - 引用守卫检查模型是否引用了不存在的编号，并列出来源链接。
+- 工作流路由读取 `employment-legal/skills/*/SKILL.md`。可用 `--list-skills` 列出全部 23 个 Skill，或用 `--skill` 强制选择。
 
 需要 Python 3.10 或更高版本，无第三方依赖：
 
@@ -34,6 +35,15 @@ python3 -m laborlaw_agent "公司称我严重违反员工手册并解除劳动�
 ```bash
 python3 -m laborlaw_agent --corpus data/labor_law_sources.jsonl --top-k 5 "问题文本"
 ```
+
+指定 Skill、地域和分析时点：
+
+```bash
+python3 -m laborlaw_agent --skill termination-review --jurisdiction 上海市 --as-of 2026-12-10 \
+  "公司称我严重违反员工手册并解除劳动合同"
+```
+
+常见任务会按中文提示词路由。涉及假期台账、案件隔离、调查记录等需要持久化文件或组织权限的 Skill，Python CLI 只传入相应工作流指引并生成研究草稿，不会读写台账或调用 MCP；需要这些宿主工具时请使用 Claude Code 插件并单独配置连接器。
 
 ## 完整劳动用工工作流插件
 
@@ -65,12 +75,12 @@ claude --plugin-dir ./employment-legal
 ## 工作流架构
 
 ```text
-用户问题
-  ├─ Python 路径：议题提示 → 本地法源检索 → 带来源证据包 → 可选模型草稿 → 引用编号检查
-  └─ Skills 路径：领域路由 → 任务 Skill → 事实/管辖访谈 → 时效与来源核验 → 人工复核门禁
+用户问题 → Skill 路由（或 --skill）→ 小型本地语料检索 → 证据包
+                                           └→ 可选模型草稿 → 引用编号检查
+Claude Code 插件可另行提供更丰富的宿主工具和 MCP 连接器
 ```
 
-这两条路径目前是同一仓库内并列的实现，不是 Python 原型已直接调用 `employment-legal` Skills。前者展示可运行的检索-生成流程；后者提供更广的劳动用工工作流覆盖。
+Python Agent 会读取并注入所选 Skill 的指引，但不会因此获得文件系统、联网搜索或 MCP 工具。没有连接器时必须人工补查现行法规、地方规则和案例。静态语料仅含少量劳动合同解除条文，用于演示检索和引用流程，不覆盖全部劳动法。
 
 ## Skills 中的来源核验原则
 
@@ -93,7 +103,13 @@ claude --plugin-dir ./employment-legal
 - [`docs/evaluation.md`](docs/evaluation.md)：人工评估建议。
 - [`docs/architecture.md`](docs/architecture.md)：Python 原型的架构和边界。
 
-当前 Python 演示聚焦劳动合同解除研究，语料规模有限。后续可以把 Skills 中的高频工作流转成独立模块，并扩充官方法源采集、法规版本记录、地方规则与案例库、检索/引用评估集及人工审核界面。
+运行测试：
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+测试覆盖 Skill 装载与路由、解除法条检索、无证据停止、证据包生成和引用编号检查。GitHub Actions 在 Python 3.10–3.13 上运行这些测试。后续可扩充官方法源连接器、法规版本记录、地方规则与案例库、检索/引用评估集及人工审核界面。
 
 ## 许可证与来源
 
