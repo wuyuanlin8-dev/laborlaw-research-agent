@@ -55,7 +55,13 @@
     laborlaw_agent/              Agent 与检索实现
     data/labor_law_sources.jsonl 带来源元数据的示例法条摘录
     docs/architecture.md         工作流、边界和扩展方向
+    docs/evaluation.md           人工评测方法与记录建议
+    data/evaluation_cases.jsonl  人工设计的初始评测样例
     .env.example                 模型配置示例，不含密钥
+
+## 评测样例
+
+`data/evaluation_cases.jsonl` 提供五条人工设计的劳动法研究样例，覆盖预期法源、证据缺口和不可作出的结论。`docs/evaluation.md` 说明人工评测方法。当前没有自动评测器，也没有宣称准确率；这些样例需要法律专业人员复核。
 
 ## 当前范围与下一步
 
