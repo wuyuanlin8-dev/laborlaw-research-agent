@@ -1,11 +1,9 @@
-> **来源与修改：** 本文件抽取自 `claude-for-legal-ZH/employment-legal`，已将配置路径改为本项目独立路径；实质工作流保留。归属说明仅用于源码，不应作为任务输出内容。详见仓库根目录 `UPSTREAM.md`。
-
 # 劳研助手 | Labor Law Research Agent
 
 一个面向中国劳动法研究与用工实务的开源项目，包含两条互补路径：
 
 1. **可运行的 Python 研究原型**：小型本地法源语料检索、证据包生成、可选模型分析和引用编号校验。
-2. **完整劳动用工 Skills 工作流**：从上游 `claude-for-legal-ZH` 抽取的劳动用工插件，含 22 个工作流技能、实践画像、法源核验护栏和跨宿主适配器。
+2. **完整劳动用工 Skills 工作流**：从上游 `claude-for-legal-ZH` 抽取的劳动用工插件，含 23 个工作流技能、实践画像、法源核验护栏和跨宿主适配器。
 
 > 研究辅助项目，不提供个案法律意见。静态语料和规则摘要不等于完整或现行的法律数据库。引用、时效、地方口径和具体结论均须由使用者对照可靠来源复核。
 
@@ -52,7 +50,7 @@ python3 -m laborlaw_agent --corpus data/labor_law_sources.jsonl --top-k 5 "问�
 | 法律研究与来源核验 | `authority-check`、`case-comparison`、`issue-memo` |
 | 事项隔离 | `matter-workspace` |
 
-源项目将它实现为 Claude Code 插件，目录结构包括 `CLAUDE.md` 路由规则、19 个 `skills/*/SKILL.md` 工作流、假期跟踪 Agent、劳动规则参考、MCP 声明和插件元数据。**这些 Skills 是可读、可执行的流程指令；Agent 的模型和文件/检索能力仍由宿主提供。**
+源项目将它实现为 Claude Code 插件，目录结构包括 `CLAUDE.md` 路由规则、23 个 `skills/*/SKILL.md` 工作流、假期跟踪 Agent、劳动规则参考、MCP 声明和插件元数据。**这些 Skills 是可读、可执行的流程指令；Agent 的模型和文件/检索能力仍由宿主提供。**
 
 在安装 Claude Code 的环境中，可按官方插件文档从项目目录加载插件：
 

@@ -3,7 +3,7 @@
 ## 1. 了解文件
 
 - [CLAUDE.md](CLAUDE.md)：领域路由、通用安全护栏与输出要求。
-- [skills/](skills/)：19 个劳动用工任务技能。
+- [skills/](skills/)：20 个劳动用工任务技能。
 - [references/labor-core-rules.md](references/labor-core-rules.md)：静态规则摘要，仅作研究起点。
 - [references/company-profile-template.md](references/company-profile-template.md)：跨业务通用公司/律所画像与知识库检索路由模板。
 - [CONNECTORS.md](CONNECTORS.md)：外部法律来源和连接器配置说明。

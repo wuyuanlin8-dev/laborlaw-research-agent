@@ -1,3 +1,5 @@
+> **来源与修改：** 本文件摘自上游 `claude-for-legal-ZH/employment-legal/README.md`，并增加独立项目入口说明；详见仓库根目录 `UPSTREAM.md`。
+
 > **来源与修改：** 本文件抽取自 `claude-for-legal-ZH/employment-legal`，已将配置路径改为本项目独立路径；实质工作流保留。归属说明仅用于源码，不应作为任务输出内容。详见仓库根目录 `UPSTREAM.md`。
 
 # 中国劳动法插件

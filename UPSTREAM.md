@@ -4,7 +4,7 @@
 
 ## 文件范围
 
-- `employment-legal/`：源仓库劳动用工领域目录中的全部 29 个已跟踪文件，包括 CLAUDE.md、README、插件元数据、MCP 声明、Hook、Agent、参考资料、占位数据目录及 19 个技能文件；另有独立的上手与连接器说明。
+- `employment-legal/`：源仓库劳动用工领域目录中的全部 29 个已跟踪文件，包括 CLAUDE.md、README、插件元数据、MCP 声明、Hook、Agent、参考资料、占位数据目录及 20 个技能文件；另有独立的上手与连接器说明。
 - `employment-legal/skills/authority-check`、`case-comparison`、`issue-memo`：来自上游 `legal-research-cn` 的三个通用研究 Skill，改为处理劳动法相关法源、类案和争点研究。
 - 根目录 `.agents/`、`.dsh/` 和 `.workbuddy/`：源仓库中劳动领域的 Codex、DSH 和 WorkBuddy 路由适配文件。
 - `employment-legal/references/company-profile-template.md`：源仓库共享画像模板。该模板定义了劳动领域工作流引用的公司/律所画像与本地知识库路由。
