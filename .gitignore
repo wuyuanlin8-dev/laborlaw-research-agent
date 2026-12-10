@@ -3,3 +3,13 @@ __pycache__/
 .env
 .venv/
 .DS_Store
+
+# Local employment-law work products can contain personal or confidential data.
+employment-legal/data/*
+!employment-legal/data/.gitkeep
+employment-legal/**/verification-log.md
+employment-legal/**/leave-register.yaml
+employment-legal/**/matter.md
+employment-legal/**/matters/
+employment-legal/**/investigation-*/
+employment-legal/**/expansion-*.yaml

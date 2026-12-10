@@ -1,80 +1,106 @@
-# 劳研助手 | LaborLaw Research Agent
+> **来源与修改：** 本文件抽取自 `claude-for-legal-ZH/employment-legal`，已将配置路径改为本项目独立路径；实质工作流保留。归属说明仅用于源码，不应作为任务输出内容。详见仓库根目录 `UPSTREAM.md`。
 
-一个面向中国劳动法研究的可运行 Agent 原型：围绕“用人单位以严重违反规章制度为由解除劳动合同”这一场景，检索带来源信息的法条材料，生成可追溯的研究提纲，并检查回答中的引文编号是否来自本次检索结果。
+# 劳研助手 | Labor Law Research Agent
 
-> 项目定位：法律研究辅助原型，不提供个案法律意见。当前语料是少量法条摘录，不覆盖完整法律体系、地方规则或案例；回答质量受语料范围和模型能力限制。
+一个面向中国劳动法研究与用工实务的开源项目，包含两条互补路径：
 
-## 90 秒看懂
+1. **可运行的 Python 研究原型**：小型本地法源语料检索、证据包生成、可选模型分析和引用编号校验。
+2. **完整劳动用工 Skills 工作流**：从上游 `claude-for-legal-ZH` 抽取的劳动用工插件，含 22 个工作流技能、实践画像、法源核验护栏和跨宿主适配器。
 
-- 输入一个劳动用工研究问题。
-- Agent 从本地 JSONL 法源语料中检索相关材料，为命中材料分配本次运行的引用编号。
-- 配置 OpenAI 兼容接口后，由模型按结构化研究备忘录格式分析；未配置模型时，程序输出检索证据包和待核实问题，不伪装成法律结论。
-- 引用守卫检查模型是否引用了不存在的编号，并在输出末尾列出来源链接。
+> 研究辅助项目，不提供个案法律意见。静态语料和规则摘要不等于完整或现行的法律数据库。引用、时效、地方口径和具体结论均须由使用者对照可靠来源复核。
 
-## 快速开始
+## 90 秒看懂：Python 原型
 
-需要 Python 3.10 或更高版本，无第三方依赖。
+- 输入劳动用工研究问题。
+- Agent 从本地 JSONL 法源语料检索材料，为命中内容分配本次运行的引用编号。
+- 配置 OpenAI 兼容接口后，由模型生成结构化研究草稿；未配置模型时仍输出证据包和待核验问题。
+- 引用守卫检查模型是否引用了不存在的编号，并列出来源链接。
 
-    python3 -m laborlaw_agent "公司称我严重违反员工手册并解除劳动合同，应研究哪些问题？"
+需要 Python 3.10 或更高版本，无第三方依赖：
 
-运行结果是一个 Markdown 研究草稿，含争点提示、检索片段、来源和核验提醒。
+```bash
+python3 -m laborlaw_agent "公司称我严重违反员工手册并解除劳动合同，应研究哪些问题？"
+```
 
-如需启用 OpenAI 兼容模型接口，复制 .env.example 的变量到当前 shell 环境后再运行。不要把真实密钥提交到 GitHub。示例：
+配置模型接口（不要提交真实密钥）：
 
-    export LRA_API_BASE_URL="https://api.openai.com/v1"
-    export LRA_API_KEY="your-key"
-    export LRA_MODEL="your-model-name"
-    python3 -m laborlaw_agent "公司称我严重违反员工手册并解除劳动合同，应研究哪些问题？"
+```bash
+export LRA_API_BASE_URL="https://api.openai.com/v1"
+export LRA_API_KEY="your-key"
+export LRA_MODEL="your-model-name"
+python3 -m laborlaw_agent "公司称我严重违反员工手册并解除劳动合同，应研究哪些问题？"
+```
 
-也可通过参数指定语料和返回材料数量：
+也可指定语料和返回数量：
 
-    python3 -m laborlaw_agent --corpus data/labor_law_sources.jsonl --top-k 5 "问题文本"
+```bash
+python3 -m laborlaw_agent --corpus data/labor_law_sources.jsonl --top-k 5 "问题文本"
+```
 
-## 项目展示重点
+## 完整劳动用工工作流插件
 
-1. **可解释检索**：轻量字符 n-gram 检索，打印命中依据和分数；无需向量数据库即可复现。
-2. **Agent 工作流**：问题 → 争点分类 → 法源检索 → 证据包 → 可选模型分析 → 引用编号校验。
-3. **来源可追溯**：每份材料保留标题、条款、官方来源 URL、文本版本说明及核验日期。
-4. **证据优先输出**：无模型或没有检索到材料时，明确输出证据不足，不编造法规结论。
-5. **模型可替换**：通过 OpenAI 兼容 Chat Completions 接口连接云端或本地服务；没有绑定特定模型厂商。
+工作流目录是 [`employment-legal/`](employment-legal/)，其中保留了源仓库劳动领域全部 29 个已跟踪文件。它按任务指导模型收集事实、区分管辖、要求现行来源、整理风险与人工复核事项。
 
-## 架构
+| 工作流 | Skills |
+|---|---|
+| 初始配置与管辖范围画像 | `cold-start-interview`、`customize` |
+| 招聘、解除和劳动关系 | `hiring-review`、`termination-review`、`worker-classification` |
+| 工资工时与规章制度 | `wage-hour-qa`、`policy-drafting`、`handbook-updates` |
+| 假期管理 | `log-leave`、`leave-tracker` |
+| 内部调查 | `investigation-open`、`investigation-add`、`investigation-query`、`investigation-memo`、`investigation-summary` |
+| 跨地域用工 | `expansion-kickoff`、`expansion-update`、`international-expansion` |
+| 法律研究与来源核验 | `authority-check`、`case-comparison`、`issue-memo` |
+| 事项隔离 | `matter-workspace` |
 
-    CLI
-      └── ResearchAgent
-          ├── IssueRouter       研究议题提示
-          ├── SourceRetriever   本地法源语料检索
-          ├── EvidencePacket    编号、原文和来源信息
-          ├── ModelAdapter      可选 OpenAI 兼容接口
-          └── CitationGuard     检查引用编号是否有效
+源项目将它实现为 Claude Code 插件，目录结构包括 `CLAUDE.md` 路由规则、19 个 `skills/*/SKILL.md` 工作流、假期跟踪 Agent、劳动规则参考、MCP 声明和插件元数据。**这些 Skills 是可读、可执行的流程指令；Agent 的模型和文件/检索能力仍由宿主提供。**
 
-更多说明见 docs/architecture.md。
+在安装 Claude Code 的环境中，可按官方插件文档从项目目录加载插件：
 
-## 目录
+```bash
+claude --plugin-dir ./employment-legal
+```
 
-    laborlaw_agent/              Agent 与检索实现
-    data/labor_law_sources.jsonl 带来源元数据的示例法条摘录
-    docs/architecture.md         工作流、边界和扩展方向
-    docs/evaluation.md           人工评测方法与记录建议
-    data/evaluation_cases.jsonl  人工设计的初始评测样例
-    .env.example                 模型配置示例，不含密钥
+插件命令以 `employment-legal:` 开头，例如 `employment-legal:cold-start-interview`、`employment-legal:termination-review`。首次使用先完成冷启动配置。Claude Code 的插件格式可能更新，请以[官方插件文档](https://code.claude.com/docs/en/plugins)为准。
 
-## 评测样例
+项目另含源仓库劳动领域的 Codex、DeepSeek Harness 和 WorkBuddy 路由适配器，位于 仓库根目录的 `.agents/`、`.dsh/` 和 `.workbuddy/` 下。Codex 等宿主不会因为有适配文件就自动安装或连接；需按其当前文档加载适配并配置工具。
 
-`data/evaluation_cases.jsonl` 提供五条人工设计的劳动法研究样例，覆盖预期法源、证据缺口和不可作出的结论。`docs/evaluation.md` 说明人工评测方法。当前没有自动评测器，也没有宣称准确率；这些样例需要法律专业人员复核。
+## 工作流架构
 
-## 当前范围与下一步
+```text
+用户问题
+  ├─ Python 路径：议题提示 → 本地法源检索 → 带来源证据包 → 可选模型草稿 → 引用编号检查
+  └─ Skills 路径：领域路由 → 任务 Skill → 事实/管辖访谈 → 时效与来源核验 → 人工复核门禁
+```
 
-- 当前：单一劳动合同解除场景；本地小型语料；命令行；关键词检索；可选模型生成；引用编号校验。
-- 下一步：增加官方来源采集和版本比对；扩充地区性规则与案例并记录效力状态；建立人工标注的检索和引用评测集；补充交互界面与文档上传。
-- 不将自动抓取的网页内容默认为有效法源；资料更新应保留来源、采集时间、适用范围和人工核验状态。
+这两条路径目前是同一仓库内并列的实现，不是 Python 原型已直接调用 `employment-legal` Skills。前者展示可运行的检索-生成流程；后者提供更广的劳动用工工作流覆盖。
 
-## 法源样例
+## Skills 中的来源核验原则
 
-示例摘录来自国家市场监督管理总局公开的《中华人民共和国劳动合同法》页面。该语料只用于演示来源记录和引用流程，使用前仍需核验现行有效文本及具体适用情形。
+- 区分法条原文、裁判文书、数据库检索、联网搜索、模型知识和用户提供信息。
+- 引用具体法条、地方规则、期限、金额或案例前，检查检索连接器是否真的返回结果，并核对版本、地域和生效时间。
+- 连接器未响应或来源不足时，明确标注限制、请用户补充来源，或停止下结论。
+- 风险建议和对外文件保留人工判断和审批门禁；模型输出是审阅草稿。
 
-来源页面：[中华人民共和国劳动合同法（国家市场监督管理总局）](https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_0abfdd261c03417b949df19d869add8d.html)
+静态劳动规则摘要位于 [`employment-legal/references/labor-core-rules.md`](employment-legal/references/labor-core-rules.md)，文件自身包含更新时间及核实提醒。它不是数据库，也不能取代动态法规检索。
 
-## License
+## 数据安全与连接器
 
-代码按 MIT License 发布。语料摘录保留其法源来源信息；详见 LICENSE 与数据文件元数据。
+项目不含真实劳动者记录。实践画像、调查资料、假期台账和本地知识库应存放在权限受控的本机或组织环境，排除在 Git 版本控制之外。不要将真实员工个人信息、健康信息、薪酬、调查记录或客户材料提交到公开仓库。
+
+`.mcp.json` 仅描述建议的法律检索和文件连接器，不等于已认证或可用。使用前请在宿主配置连接器并实际验证；明确数据将发送到哪里、采用什么权限和保留政策。连接器原则见 [`employment-legal/CONNECTORS.md`](employment-legal/CONNECTORS.md)。
+
+## 评估与扩展
+
+- [`data/evaluation_cases.jsonl`](data/evaluation_cases.jsonl)：现有 Python 原型的人工设计样例，不代表自动评测结果。
+- [`docs/evaluation.md`](docs/evaluation.md)：人工评估建议。
+- [`docs/architecture.md`](docs/architecture.md)：Python 原型的架构和边界。
+
+当前 Python 演示聚焦劳动合同解除研究，语料规模有限。后续可以把 Skills 中的高频工作流转成独立模块，并扩充官方法源采集、法规版本记录、地方规则与案例库、检索/引用评估集及人工审核界面。
+
+## 许可证与来源
+
+- 原有 Python 原型及其根目录示例材料：MIT，见根目录 [`LICENSE`](LICENSE)。
+- 抽取自 `claude-for-legal-ZH` 的 `employment-legal/` 与三种劳动法适配器：Apache-2.0，见 [`LICENSE-APACHE-2.0`](LICENSE-APACHE-2.0)。
+- 抽取范围、文件类别和再分发要求见 [`UPSTREAM.md`](UPSTREAM.md)。
+
+感谢上游作者陈石律师及贡献者。派生项目独立维护，不代表上游认可。
