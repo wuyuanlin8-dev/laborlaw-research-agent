@@ -95,7 +95,7 @@ Python Agent 会读取并注入所选 Skill 的指引，但不会因此获得文
 
 项目不含真实劳动者记录。实践画像、调查资料、假期台账和本地知识库应存放在权限受控的本机或组织环境，排除在 Git 版本控制之外。不要将真实员工个人信息、健康信息、薪酬、调查记录或客户材料提交到公开仓库。
 
-`.mcp.json` 仅描述建议的法律检索和文件连接器，不等于已认证或可用。使用前请在宿主配置连接器并实际验证；明确数据将发送到哪里、采用什么权限和保留政策。连接器原则见 [`employment-legal/CONNECTORS.md`](employment-legal/CONNECTORS.md)。
+`.mcp.json` 配置了元典 Streamable HTTP MCP 地址，并从 `YUANDIAN_API_KEY` 环境变量读取认证凭证。连接器只供支持 MCP 的宿主（如 Claude Code 插件）调用；Python CLI 目前不会直接请求 MCP。按 [`employment-legal/CONNECTORS.md`](employment-legal/CONNECTORS.md) 配置密钥并完成真实调用验证后，才能视为已连接。不要把员工个人信息或保密材料发送给第三方服务，部署前确认权限和数据政策。
 
 ## 评估与扩展
 

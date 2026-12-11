@@ -2,7 +2,15 @@
 
 ## 项目提供什么
 
-[`.mcp.json`](.mcp.json) 声明了建议的元典法律数据 MCP 端点，以及本地文件系统/法律检索等类别。声明只是宿主配置提示：不表示身份认证已完成、服务可访问、权限已授予或检索结果已经核验。
+[`.mcp.json`](.mcp.json) 配置了元典 Streamable HTTP MCP 端点，使用 `YUANDIAN_API_KEY` 环境变量提供 Bearer 凭证。此变量不会写入仓库。配置只描述连接：不表示密钥已取得、认证已完成、服务可访问或检索结果已经核验。
+
+## Claude Code 连接步骤
+
+1. 在元典开放平台获取 MCP API Key，按本机密钥管理方式设置 `YUANDIAN_API_KEY`，再从同一 shell 环境启动 Claude Code。不要把真实密钥粘贴到聊天、提交到 Git 或写进共享项目设置。
+2. 在仓库目录运行 `claude mcp list`，确认 `yuandian` 已连接；进入会话后运行 `/mcp` 查看服务与工具状态。
+3. 先用非敏感、公开的法条问题测试，例如“检索《劳动合同法》第三十九条并返回来源和版本信息”。检查调用记录、原文链接、时效状态，再用于劳动法研究。
+
+如果看到 401/认证失败，检查 API Key 是否有效以及 Claude Code 启动进程能否读取 `YUANDIAN_API_KEY`。该 JSON 配置供 MCP 宿主使用；Python `laborlaw_agent` CLI 当前不会直接调用 MCP。
 
 ## 连接器使用原则
 
