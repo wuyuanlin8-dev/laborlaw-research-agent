@@ -70,7 +70,7 @@ claude --plugin-dir ./employment-legal
 
 插件命令以 `employment-legal:` 开头，例如 `employment-legal:cold-start-interview`、`employment-legal:termination-review`。首次使用先完成冷启动配置。Claude Code 的插件格式可能更新，请以[官方插件文档](https://code.claude.com/docs/en/plugins)为准。
 
-项目另含源仓库劳动领域的 Codex、DeepSeek Harness 和 WorkBuddy 路由适配器，位于 仓库根目录的 `.agents/`、`.dsh/` 和 `.workbuddy/` 下。Codex 等宿主不会因为有适配文件就自动安装或连接；需按其当前文档加载适配并配置工具。
+项目另含 Codex、DeepSeek Harness 和 WorkBuddy 路由适配器，位于仓库根目录的 `.agents/`、`.dsh/` 和 `.workbuddy/` 下。还提供符合 WorkBuddy Connector 规范的元典 MCP 连接包 [`workbuddy-connector/`](workbuddy-connector/)，包含 WorkBuddy 可用的 MCP 配置、API Key 表单和检索 Skill。该包需导入 WorkBuddy Connector 开发入口、通过平台审核并发布后，才能从 WorkBuddy 市场安装；仓库提供包文件不代表市场已发布。
 
 ## 工作流架构
 
@@ -95,7 +95,7 @@ Python Agent 会读取并注入所选 Skill 的指引，但不会因此获得文
 
 项目不含真实劳动者记录。实践画像、调查资料、假期台账和本地知识库应存放在权限受控的本机或组织环境，排除在 Git 版本控制之外。不要将真实员工个人信息、健康信息、薪酬、调查记录或客户材料提交到公开仓库。
 
-`.mcp.json` 和 `.codex/config.toml` 配置了元典 Streamable HTTP MCP，并从 `YUANDIAN_API_KEY` 环境变量读取认证凭证；前者供 Claude Code 插件使用，后者供受信任项目中的 Codex 使用。Python CLI 目前不会直接请求 MCP。按 [`employment-legal/CONNECTORS.md`](employment-legal/CONNECTORS.md) 设置密钥并完成真实调用验证后，才能视为已连接。不要把员工个人信息或保密材料发送给第三方服务，部署前确认权限和数据政策。
+`.mcp.json` 和 `.codex/config.toml` 配置了元典 Streamable HTTP MCP，并从 `YUANDIAN_API_KEY` 环境变量读取认证凭证；前者供 Claude Code 插件使用，后者供受信任项目中的 Codex 使用。WorkBuddy 使用独立的 `workbuddy-connector/` 包，由 WorkBuddy 的用户凭证表单收集 API Key。Python CLI 目前不会直接请求 MCP。按 [`employment-legal/CONNECTORS.md`](employment-legal/CONNECTORS.md) 设置密钥并完成真实调用验证后，才能视为已连接。不要把员工个人信息或保密材料发送给第三方服务，部署前确认权限和数据政策。
 
 ## 评估与扩展
 

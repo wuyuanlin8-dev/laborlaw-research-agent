@@ -1,0 +1,19 @@
+{
+  "title": "华宇元典法律数据连接",
+  "title_en": "Yuandian Legal Data Connection",
+  "description": "输入元典开放平台 MCP API Key。凭证由 WorkBuddy 本地保存并在连接时注入请求，不会存入本仓库。",
+  "description_en": "Enter your Yuandian Open Platform MCP API key. WorkBuddy stores the credential locally and injects it into MCP requests; it is not stored in this repository.",
+  "docUrl": "https://open.chineselaw.com/mcp-config/",
+  "docLabel": "如何获取元典 MCP API Key？",
+  "fields": [
+    {
+      "key": "YUANDIAN_API_KEY",
+      "label": "元典 MCP API Key",
+      "label_en": "Yuandian MCP API Key",
+      "type": "password",
+      "required": true,
+      "placeholder": "粘贴从元典开放平台获取的 API Key",
+      "description": "仅用于 Authorization: Bearer 请求头；不要提交到 Git。"
+    }
+  ]
+}

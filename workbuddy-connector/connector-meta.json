@@ -1,0 +1,20 @@
+{
+  "name": "中国劳动法研究（元典）",
+  "name_zh": "中国劳动法研究（元典）",
+  "name_en": "China Labor Law Research (Yuandian)",
+  "description": "Research Chinese labor and employment law using Yuandian legal search tools.",
+  "description_zh": "在劳动用工研究工作流中调用华宇元典法律检索 MCP，检索法规与案例线索并整理来源。",
+  "description_en": "Use the Yuandian legal research MCP in labor and employment workflows to find statutes and case-law leads with source details.",
+  "source": "wuyuanlin8-laborlaw-yuandian",
+  "type": "mcp",
+  "auth_mode": "token",
+  "version": "1.0.0",
+  "minWorkbuddyVersion": "4.23.0",
+  "examples_zh": [
+    "检索上海地区劳动合同法第三十九条相关法规和案例，列出来源、发布时间/施行时间及需要进一步核验的事项。",
+    "查找加班费争议的现行法源和类案线索，按地域与裁判时间整理，并区分数据库命中和已核实原文。"
+  ],
+  "examples_en": [
+    "Find current Chinese labor-law sources and case leads for overtime-pay disputes in Shanghai, with source dates and verification gaps."
+  ]
+}
