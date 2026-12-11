@@ -4,6 +4,10 @@
 
 [`.mcp.json`](.mcp.json) 配置了元典 Streamable HTTP MCP 端点，使用 `YUANDIAN_API_KEY` 环境变量提供 Bearer 凭证。此变量不会写入仓库。配置只描述连接：不表示密钥已取得、认证已完成、服务可访问或检索结果已经核验。
 
+## Codex 连接步骤
+
+仓库根目录的 [`.codex/config.toml`](../.codex/config.toml) 为 Codex 声明了项目级 MCP 服务。打开仓库时先检查并信任项目配置；在本机设置 `YUANDIAN_API_KEY` 后重启 Codex，再查看 MCP 服务器列表或输入 `/mcp` 确认 `yuandian` 已连接。Codex 项目级 MCP 配置仅对受信任项目生效。
+
 ## Claude Code 连接步骤
 
 1. 在元典开放平台获取 MCP API Key，按本机密钥管理方式设置 `YUANDIAN_API_KEY`，再从同一 shell 环境启动 Claude Code。不要把真实密钥粘贴到聊天、提交到 Git 或写进共享项目设置。

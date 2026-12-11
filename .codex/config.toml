@@ -1,0 +1,4 @@
+[mcp_servers.yuandian]
+url = "https://open.chineselaw.com/mcp"
+bearer_token_env_var = "YUANDIAN_API_KEY"
+http_headers = { "Accept" = "application/json, text/event-stream" }
